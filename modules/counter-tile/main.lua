@@ -74,10 +74,13 @@ hypr.ui.on("onClick", "goalDec", function() bump("goal", -1, 8, 999) end)
 hypr.ui.on("onClick", "reset", function() state.set("count", 0); render() end)
 hypr.ui.on("onChange", "edit", function(event) state.set("edit", event.value); render() end)
 hypr.ui.on("onChange", "daily", function(event) state.set("daily", event.value); render() end)
-hypr.ui.on("onChange", "name", function(event)
+-- Core sends onChange after a pause in typing and onSubmit on Done; both carry the full text.
+local function setName(event)
     if #event.value <= MAX_NAME then state.set("name", event.value) end
     render()
-end)
+end
+hypr.ui.on("onChange", "name", setName)
+hypr.ui.on("onSubmit", "name", setName)
 hypr.ui.on("onTimer", "day", render)
 hypr.ui.on("onResume", "", render)
 render()

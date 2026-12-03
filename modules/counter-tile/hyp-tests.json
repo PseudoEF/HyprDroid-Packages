@@ -84,6 +84,14 @@
     },
     {
       "event": {
+        "kind": "onSubmit",
+        "id": "name",
+        "value": "Кофе"
+      },
+      "text": "Кофе"
+    },
+    {
+      "event": {
         "kind": "onChange",
         "id": "daily",
         "value": false

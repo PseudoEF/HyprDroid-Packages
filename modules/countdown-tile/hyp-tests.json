@@ -98,6 +98,14 @@
         "id": ""
       },
       "text": "since 2026-12-04"
+    },
+    {
+      "event": {
+        "kind": "onSubmit",
+        "id": "date",
+        "value": "2027-03-08"
+      },
+      "text": "until 2027-03-08"
     }
   ]
 }

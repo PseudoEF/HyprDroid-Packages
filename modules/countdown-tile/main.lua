@@ -109,17 +109,22 @@ hypr.ui.on("onChange", "edit", function(event)
     state.set("edit", event.value)
     render()
 end)
-hypr.ui.on("onChange", "title", function(event)
+-- Core sends onChange after a pause in typing and onSubmit on Done; both carry the full text.
+local function setTitle(event)
     if #event.value <= MAX_TITLE then state.set("title", event.value) end
     render()
-end)
-hypr.ui.on("onChange", "date", function(event)
+end
+local function setDate(event)
     if #event.value <= 10 then
         state.set("draft", event.value)
         if parseDate(event.value) then state.set("date", event.value) end
     end
     render()
-end)
+end
+hypr.ui.on("onChange", "title", setTitle)
+hypr.ui.on("onSubmit", "title", setTitle)
+hypr.ui.on("onChange", "date", setDate)
+hypr.ui.on("onSubmit", "date", setDate)
 hypr.ui.on("onTimer", "day", render)
 hypr.ui.on("onResume", "", render)
 render()
