@@ -1,0 +1,103 @@
+{
+  "system": {
+    "device.time": {
+      "date": "2026-12-03",
+      "time24": "12:00:00",
+      "time12": "12:00:00 PM"
+    }
+  },
+  "steps": [
+    {
+      "text": "29 days"
+    },
+    {
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "until 2027-01-01"
+    },
+    {
+      "event": {
+        "kind": "onChange",
+        "id": "edit",
+        "value": true
+      },
+      "text": "New Year"
+    },
+    {
+      "event": {
+        "kind": "onChange",
+        "id": "date",
+        "value": "2026-12-0"
+      },
+      "text": "Use YYYY-MM-DD"
+    },
+    {
+      "event": {
+        "kind": "onChange",
+        "id": "date",
+        "value": "2026-12-04"
+      },
+      "text": "1 day"
+    },
+    {
+      "event": {
+        "kind": "onChange",
+        "id": "title",
+        "value": "Отпуск"
+      },
+      "text": "Отпуск"
+    },
+    {
+      "event": {
+        "kind": "onChange",
+        "id": "date",
+        "value": "2026-02-30"
+      },
+      "text": "Use YYYY-MM-DD"
+    },
+    {
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "1 day"
+    },
+    {
+      "system": {
+        "device.time": {
+          "date": "2026-12-04",
+          "time24": "00:01:00",
+          "time12": "12:01:00 AM"
+        }
+      },
+      "event": {
+        "kind": "onTimer",
+        "id": "day"
+      },
+      "text": "Today"
+    },
+    {
+      "system": {
+        "device.time": {
+          "date": "2026-12-09",
+          "time24": "00:01:00",
+          "time12": "12:01:00 AM"
+        }
+      },
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "5 days ago"
+    },
+    {
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "since 2026-12-04"
+    }
+  ]
+}

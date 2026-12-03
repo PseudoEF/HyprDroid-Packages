@@ -1,0 +1,122 @@
+{
+  "system": {
+    "device.time": {
+      "date": "2026-12-03",
+      "time24": "09:00:00",
+      "time12": "9:00:00 AM"
+    }
+  },
+  "steps": [
+    {
+      "text": "0 / 8"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "inc"
+      },
+      "text": "1 / 8"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "inc"
+      },
+      "text": "2 / 8"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "dec"
+      },
+      "text": "1 / 8"
+    },
+    {
+      "system": {
+        "device.time": {
+          "date": "2026-12-04",
+          "time24": "08:00:00",
+          "time12": "8:00:00 AM"
+        }
+      },
+      "event": {
+        "kind": "onTimer",
+        "id": "day"
+      },
+      "text": "Yesterday: 1"
+    },
+    {
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "0 / 8"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "dec"
+      },
+      "text": "0 / 8"
+    },
+    {
+      "event": {
+        "kind": "onChange",
+        "id": "edit",
+        "value": true
+      },
+      "text": "Goal 8"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "goalInc"
+      },
+      "text": "0 / 9"
+    },
+    {
+      "event": {
+        "kind": "onChange",
+        "id": "name",
+        "value": "Отжимания"
+      },
+      "text": "Отжимания"
+    },
+    {
+      "event": {
+        "kind": "onChange",
+        "id": "daily",
+        "value": false
+      },
+      "text": "Reset daily"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "inc"
+      },
+      "text": "1 / 9"
+    },
+    {
+      "system": {
+        "device.time": {
+          "date": "2026-12-05",
+          "time24": "08:00:00",
+          "time12": "8:00:00 AM"
+        }
+      },
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "1 / 9"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "reset"
+      },
+      "text": "0 / 9"
+    }
+  ]
+}

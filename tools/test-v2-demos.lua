@@ -1,5 +1,5 @@
 -- Run with Lua 5.4 from the Packages root. These mocks test module contracts, not Android isolation.
-local function fixture(module, values)
+local function fixture(module, values, floats)
     local snapshot, stateValues, events, timers
     stateValues, events, timers = {}, {}, {}
     local env = {
@@ -8,7 +8,11 @@ local function fixture(module, values)
                 if stateValues[key] == nil then return default end
                 return stateValues[key]
             end,
-            set = function(key, value) stateValues[key] = value end,
+            -- Core stores numbers as doubles, so a reloaded 3 comes back as 3.0.
+            set = function(key, value)
+                if floats and math.type(value) == "integer" then value = value + 0.0 end
+                stateValues[key] = value
+            end,
         },
         system = {get = function(key) return values[key] end},
         timer = {every = function(id, interval) timers[id] = interval end},
@@ -42,4 +46,50 @@ batteryEvents["onClick:refresh"]()
 assert(battery().children[2].value == "Level unavailable")
 assert(battery().children[3].value == "Charging")
 assert(battery().children[4].id == "refresh")
-print("Clock Tile and Battery Tile contracts verified")
+
+local function texts(node, out)
+    out = out or {}
+    if node.value ~= nil and node.type == "text" then out[#out + 1] = node.value end
+    for _, child in ipairs(node.children or {}) do texts(child, out) end
+    return out
+end
+local function shows(tree, value)
+    for _, text in ipairs(texts(tree)) do if text == value then return true end end
+    return false
+end
+
+local clockNow = {["device.time"] = {date = "2026-12-03", time24 = "10:00:00", time12 = "10:00:00 AM"}}
+local pomodoro, pomodoroEvents, pomodoroTimers = fixture("pomodoro-tile", clockNow, true)
+assert(shows(pomodoro(), "25:00") and pomodoroTimers.tick == nil)
+pomodoroEvents["onClick:toggle"]()
+assert(pomodoroTimers.tick == 1000)
+clockNow["device.time"].time24 = "10:24:59"
+pomodoroEvents["onTimer:tick"]()
+assert(shows(pomodoro(), "00:01"))
+clockNow["device.time"].time24 = "10:25:00"
+pomodoroEvents["onTimer:tick"]()
+assert(shows(pomodoro(), "Sessions today: 1") and shows(pomodoro(), "05:00"))
+
+local todo, todoEvents = fixture("todo-tile", {}, true)
+todoEvents["onSubmit:new"]({value = "Milk"})
+todoEvents["onSubmit:new"]({value = "Bread"})
+todoEvents["onChange:d2"]({value = true})
+assert(shows(todo(), "Todo · 1/2 done") and shows(todo(), "✓ Bread"))
+todoEvents["onClick:x1"]()
+assert(shows(todo(), "Todo · 1/1 done"))
+
+local countdown, countdownEvents = fixture("countdown-tile", clockNow, true)
+assert(shows(countdown(), "29 days") and shows(countdown(), "until 2027-01-01"))
+countdownEvents["onChange:date"]({value = "2028-02-29"})
+assert(shows(countdown(), "453 days"))
+countdownEvents["onChange:date"]({value = "2027-02-29"})
+assert(shows(countdown(), "453 days"))
+
+local counter, counterEvents = fixture("counter-tile", clockNow, true)
+counterEvents["onClick:inc"]()
+counterEvents["onClick:inc"]()
+assert(shows(counter(), "2 / 8"))
+clockNow["device.time"].date = "2026-12-04"
+counterEvents["onTimer:day"]()
+assert(shows(counter(), "0 / 8") and shows(counter(), "Yesterday: 2"))
+print("Clock, Battery, Pomodoro, Todo, Countdown and Counter contracts verified")

@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "text": "Todo · nothing yet"
+    },
+    {
+      "event": {
+        "kind": "onSubmit",
+        "id": "new",
+        "value": "Купить молоко"
+      },
+      "text": "Купить молоко"
+    },
+    {
+      "event": {
+        "kind": "onChange",
+        "id": "new",
+        "value": "Позвонить"
+      },
+      "text": "Позвонить"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "add"
+      },
+      "text": "Todo · 0/2 done"
+    },
+    {
+      "event": {
+        "kind": "onChange",
+        "id": "d1",
+        "value": true
+      },
+      "text": "✓ Купить молоко"
+    },
+    {
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "Todo · 1/2 done"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "clear"
+      },
+      "text": "Todo · 0/1 done"
+    },
+    {
+      "event": {
+        "kind": "onSubmit",
+        "id": "new",
+        "value": "a"
+      },
+      "text": "a"
+    },
+    {
+      "event": {
+        "kind": "onChange",
+        "id": "new",
+        "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "text": "Too long: up to 44 bytes"
+    },
+    {
+      "event": {
+        "kind": "onSubmit",
+        "id": "new",
+        "value": "\"/\\\"/\\\"/\\\"/\\\"/\\\"/\\\"/\\\"/\\\"/\\\"/\\\"/\\\"/\\\"/\\яя"
+      },
+      "text": "Todo · 0/3 done"
+    },
+    {
+      "event": {
+        "kind": "onSubmit",
+        "id": "new",
+        "value": "////////////////////////////////////////////"
+      },
+      "text": "Todo · 0/4 done"
+    },
+    {
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "List is full"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "x1"
+      },
+      "text": "Todo · 0/3 done"
+    },
+    {
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "a"
+    }
+  ]
+}
