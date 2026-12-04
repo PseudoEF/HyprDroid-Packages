@@ -126,8 +126,14 @@ def make_catalog(args):
                 by_id[module_id] = old
                 continue
             old_version, new_version = (tuple(map(int, entry["manifest"]["version"].split("."))) for entry in (old, new))
-            if new_version < old_version or (new_version == old_version and new != old):
+            same_bytes = all(new[field] == old[field] for field in ("manifest", "sha256", "url", "status"))
+            if new_version < old_version or (new_version == old_version and new != old and
+                                             not (args.resign and same_bytes)):
                 raise ValueError(f"Cannot change or roll back the published version of {module_id}")
+    if args.resign:
+        missing = sorted(set(by_id) - {record["manifest"]["id"] for record in records})
+        if missing:
+            raise ValueError("Re-signing needs every published archive; missing: " + ", ".join(missing))
     for module_id in args.revoke:
         if module_id not in by_id:
             raise ValueError(f"Cannot revoke unknown package {module_id}")
@@ -157,6 +163,8 @@ def main():
     catalog.add_argument("--revision", type=int, required=True)
     catalog.add_argument("--previous-payload", type=Path)
     catalog.add_argument("--revoke", action="append", default=[])
+    catalog.add_argument("--resign", action="store_true",
+                         help="publisher key rotation: re-sign unchanged archives under the new key")
     catalog.add_argument("output", type=Path)
     catalog.add_argument("artifacts", type=Path, nargs="*")
     catalog.set_defaults(run=make_catalog)
