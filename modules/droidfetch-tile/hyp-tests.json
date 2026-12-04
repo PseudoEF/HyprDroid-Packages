@@ -1,0 +1,61 @@
+{
+  "system": {
+    "device.info": {
+      "model": "Google Pixel 9",
+      "android": "17",
+      "sdk": 37,
+      "uptime": 273720
+    },
+    "battery.level": 81,
+    "battery.charging": true
+  },
+  "steps": [
+    {
+      "text": "Android 17 (API 37)"
+    },
+    {
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "Google Pixel 9"
+    },
+    {
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "3d 4h 2m"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "refresh"
+      },
+      "text": "81% \u00b7 charging"
+    },
+    {
+      "system": {
+        "device.info": {
+          "model": "Google Pixel 9",
+          "android": "17",
+          "sdk": 37,
+          "uptime": 59
+        },
+        "battery.charging": false
+      },
+      "event": {
+        "kind": "onClick",
+        "id": "refresh"
+      },
+      "text": "0h 0m"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "refresh"
+      },
+      "text": "81%"
+    }
+  ]
+}

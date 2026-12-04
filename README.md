@@ -20,8 +20,9 @@ python3 -m zipfile -t dist/hello-tile-1.0.0.hyp
 | Todo Tile | `todo-tile` | 1.0.0 | 2 | Four short tasks, done switches, Clear done | `ui.tile`, `state.local` | `hypr install todo-tile` |
 | Countdown Tile | `countdown-tile` | 1.0.0 | 2 | Days until or since a date, editable title | `ui.tile`, `system.time`, `state.local` | `hypr install countdown-tile` |
 | Counter Tile | `counter-tile` | 1.0.0 | 2 | Habit counter, goal, daily reset | `ui.tile`, `system.time`, `state.local` | `hypr install counter-tile` |
+| DroidFetch Tile | `droidfetch-tile` | 1.0.0 | 2 | Android, device, uptime, battery | `ui.tile`, `system.device`, `system.battery` | `hypr install droidfetch-tile` |
 
-Pomodoro, Todo, Countdown and Counter are not published yet: they need a HyprDroid build that pins their digests and a signed catalogue revision.
+Pomodoro, Todo, Countdown, Counter and DroidFetch are not published yet: they need a HyprDroid build that pins their digests and a signed catalogue revision.
 
 Run `hypr repo update` before installing. Add the installed module with `hypr tile add <id>`.
 `hypr remove <id>` stops a module but keeps state for retained tiles.

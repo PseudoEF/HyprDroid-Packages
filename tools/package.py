@@ -53,7 +53,7 @@ def validate_manifest(manifest):
     permissions = manifest["permissions"]
     allowed = {"terminal.print", "system.device", "system.battery", "ui.window", "ui.tile"}
     if manifest["apiVersion"] == 2:
-        allowed = {"ui.tile", "state.local", "system.battery", "system.time"}
+        allowed = {"ui.tile", "state.local", "system.battery", "system.time", "system.device"}
     if not isinstance(permissions, list) or not all(isinstance(p, str) and p in allowed for p in permissions):
         raise ValueError("Invalid permissions")
     if len(set(permissions)) != len(permissions):

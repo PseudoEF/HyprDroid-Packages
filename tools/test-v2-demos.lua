@@ -92,4 +92,12 @@ assert(shows(counter(), "2 / 8"))
 clockNow["device.time"].date = "2026-12-04"
 counterEvents["onTimer:day"]()
 assert(shows(counter(), "0 / 8") and shows(counter(), "Yesterday: 2"))
-print("Clock, Battery, Pomodoro, Todo, Countdown and Counter contracts verified")
+local fetchSystem = {["device.info"] = {model = "Google Pixel 9", android = "17", sdk = 37, uptime = 90061},
+    ["battery.level"] = 64, ["battery.charging"] = false}
+local fetch, fetchEvents = fixture("droidfetch-tile", fetchSystem)
+local fetchRows = texts(fetch())
+assert(shows(fetch(), "Android 17 (API 37)") and shows(fetch(), "1d 1h 1m") and shows(fetch(), "64%"))
+fetchSystem["device.info"] = nil
+fetchEvents["onClick:refresh"]()
+assert(shows(fetch(), "unavailable") and #fetchRows > 0)
+print("Clock, Battery, Pomodoro, Todo, Countdown, Counter and DroidFetch contracts verified")
