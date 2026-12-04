@@ -27,3 +27,11 @@ until its review process is available.
 Keep `catalog-v1/catalog.json` as the API v1 compatibility endpoint. The mixed API catalogue
 continues the same signed revision history at `catalog-v2/catalog.json`. Archive each signed
 revision as `catalog-r<N>.json` and upload it only after verifying every referenced release asset.
+
+## Скрипт публикации
+
+`tools/publish-official.sh <ключ> <ревизия> <id>...` выполняет шаги выше одной командой: проверяет
+контракты, собирает архивы и печатает их SHA-256 для сверки с `OfficialV2Packages.kt`, берёт
+предыдущий payload из релиза `catalog-v2`, подписывает новую ревизию, после подтверждения `yes`
+создаёт релизы модулей и загружает `catalog.json` и `catalog-r<N>.json`. Запускать из чистой копии
+`origin/main` после зелёного CI. Ключ остаётся по своему пути и не печатается.
