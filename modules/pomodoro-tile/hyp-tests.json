@@ -1,0 +1,127 @@
+{
+  "system": {
+    "device.time": {
+      "date": "2026-12-03",
+      "time24": "10:00:00",
+      "time12": "10:00:00 AM"
+    }
+  },
+  "steps": [
+    {
+      "text": "25:00"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "toggle"
+      },
+      "text": "Pause"
+    },
+    {
+      "system": {
+        "device.time": {
+          "date": "2026-12-03",
+          "time24": "10:10:00",
+          "time12": "10:10:00 AM"
+        }
+      },
+      "event": {
+        "kind": "onTimer",
+        "id": "tick"
+      },
+      "text": "15:00"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "toggle"
+      },
+      "text": "Start"
+    },
+    {
+      "system": {
+        "device.time": {
+          "date": "2026-12-03",
+          "time24": "10:30:00",
+          "time12": "10:30:00 AM"
+        }
+      },
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "15:00"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "toggle"
+      },
+      "text": "15:00"
+    },
+    {
+      "system": {
+        "device.time": {
+          "date": "2026-12-03",
+          "time24": "10:46:00",
+          "time12": "10:46:00 AM"
+        }
+      },
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "Sessions today: 1"
+    },
+    {
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "Pomodoro · Break"
+    },
+    {
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "05:00"
+    },
+    {
+      "event": {
+        "kind": "onChange",
+        "id": "long",
+        "value": true
+      },
+      "text": "10:00"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "reset"
+      },
+      "text": "50:00"
+    },
+    {
+      "system": {
+        "device.time": {
+          "date": "2026-12-04",
+          "time24": "09:00:00",
+          "time12": "9:00:00 AM"
+        }
+      },
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "Sessions today: 0"
+    },
+    {
+      "system": {
+        "device.time": null
+      },
+      "fresh_instance": true,
+      "text": "Time unavailable"
+    }
+  ]
+}
