@@ -3,6 +3,33 @@
 -- is 4 x (88 + 8) + 99 + 12 bytes and stays under the 512-byte Core limit.
 local MAX_ITEMS, MAX_BYTES = 4, 44
 
+-- Interface language from HyprDroid (ui.language, part of ui.tile); English is the default.
+local EN = {
+    empty = "Todo · nothing yet",
+    title = "Todo · ",
+    of = "/",
+    done = " done",
+    add = "Add",
+    full = "List is full",
+    clear = "Clear done",
+    tooLong = "Too long: up to ",
+    bytes = " bytes",
+}
+local RU = {
+    empty = "Задачи · пока пусто",
+    title = "Задачи · ",
+    of = " из ",
+    done = " выполнено",
+    add = "Добавить",
+    full = "Список заполнен",
+    clear = "Убрать выполненные",
+    tooLong = "Слишком длинно: до ",
+    bytes = " байт",
+}
+local function T()
+    return system.get("ui.language") == "ru" and RU or EN
+end
+
 local function int(n)
     return (n // 1) | 0
 end
@@ -33,8 +60,8 @@ local function render()
     local list, n = load()
     local done = 0
     for i = 1, n do if list[i].done then done = done + 1 end end
-    local children = {{type = "text", value = n == 0 and "Todo · nothing yet"
-        or ("Todo · " .. done .. "/" .. n .. " done")}}
+    local children = {{type = "text", value = n == 0 and T().empty
+        or (T().title .. done .. T().of .. n .. T().done)}}
     for i = 1, n do
         local item = list[i]
         children[#children + 1] = {type = "row", children = {
@@ -46,15 +73,15 @@ local function render()
     if n < MAX_ITEMS then
         children[#children + 1] = {type = "row", children = {
             {type = "textInput", id = "new", value = state.get("draft", "")},
-            {type = "button", id = "add", text = "Add"},
+            {type = "button", id = "add", text = T().add},
         }}
         if state.get("long", false) then
-            children[#children + 1] = {type = "text", value = "Too long: up to " .. MAX_BYTES .. " bytes"}
+            children[#children + 1] = {type = "text", value = T().tooLong .. MAX_BYTES .. T().bytes}
         end
     else
-        children[#children + 1] = {type = "text", value = "List is full"}
+        children[#children + 1] = {type = "text", value = T().full}
     end
-    if done > 0 then children[#children + 1] = {type = "button", id = "clear", text = "Clear done"} end
+    if done > 0 then children[#children + 1] = {type = "button", id = "clear", text = T().clear} end
     hypr.ui.render({type = "column", children = children})
 end
 

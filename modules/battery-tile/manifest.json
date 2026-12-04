@@ -1,1 +1,1 @@
-{"id":"battery-tile","version":"1.0.0","apiVersion":2,"runtime":"lua","entry":"main.lua","permissions":["ui.tile","system.battery"],"dependencies":{}}
+{"id":"battery-tile","version":"1.1.0","apiVersion":2,"runtime":"lua","entry":"main.lua","permissions":["ui.tile","system.battery"],"dependencies":{}}

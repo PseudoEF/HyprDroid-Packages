@@ -14,13 +14,13 @@ python3 -m zipfile -t dist/hello-tile-1.0.0.hyp
 | Module | Package ID | Version | Plugin API | Features | Permissions | Install |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Hello Tile](https://github.com/PseudoEF/HyprDroid-Packages/releases/tag/hello-tile-v1.0.0) | `hello-tile` | 1.0.0 | 1 | Counter, Increment, Reset | `ui.tile` | `hypr install hello-tile` |
-| [Clock Tile](https://github.com/PseudoEF/HyprDroid-Packages/releases/tag/clock-tile-v1.0.0) | `clock-tile` | 1.0.0 | 2 | Local date/time, 12/24-hour format, timer | `ui.tile`, `system.time`, `state.local` | `hypr install clock-tile` |
-| [Battery Tile](https://github.com/PseudoEF/HyprDroid-Packages/releases/tag/battery-tile-v1.0.0) | `battery-tile` | 1.0.0 | 2 | Charge, charging status, progress, Refresh | `ui.tile`, `system.battery` | `hypr install battery-tile` |
-| Pomodoro Tile | `pomodoro-tile` | 1.0.0 | 2 | Focus/break timer, progress, daily sessions | `ui.tile`, `system.time`, `state.local` | `hypr install pomodoro-tile` |
-| Todo Tile | `todo-tile` | 1.0.0 | 2 | Four short tasks, done switches, Clear done | `ui.tile`, `state.local` | `hypr install todo-tile` |
-| Countdown Tile | `countdown-tile` | 1.0.0 | 2 | Days until or since a date, editable title | `ui.tile`, `system.time`, `state.local` | `hypr install countdown-tile` |
-| Counter Tile | `counter-tile` | 1.0.0 | 2 | Habit counter, goal, daily reset | `ui.tile`, `system.time`, `state.local` | `hypr install counter-tile` |
-| DroidFetch Tile | `droidfetch-tile` | 1.0.0 | 2 | Android, device, uptime, battery | `ui.tile`, `system.device`, `system.battery` | `hypr install droidfetch-tile` |
+| [Clock Tile](https://github.com/PseudoEF/HyprDroid-Packages/releases/tag/clock-tile-v1.0.0) | `clock-tile` | 1.1.0 | 2 | Local date/time, 12/24-hour format, timer | `ui.tile`, `system.time`, `state.local` | `hypr install clock-tile` |
+| [Battery Tile](https://github.com/PseudoEF/HyprDroid-Packages/releases/tag/battery-tile-v1.0.0) | `battery-tile` | 1.1.0 | 2 | Charge, charging status, progress, Refresh | `ui.tile`, `system.battery` | `hypr install battery-tile` |
+| Pomodoro Tile | `pomodoro-tile` | 1.1.0 | 2 | Focus/break timer, progress, daily sessions | `ui.tile`, `system.time`, `state.local` | `hypr install pomodoro-tile` |
+| Todo Tile | `todo-tile` | 1.1.0 | 2 | Four short tasks, done switches, Clear done | `ui.tile`, `state.local` | `hypr install todo-tile` |
+| Countdown Tile | `countdown-tile` | 1.1.0 | 2 | Days until or since a date, editable title | `ui.tile`, `system.time`, `state.local` | `hypr install countdown-tile` |
+| Counter Tile | `counter-tile` | 1.1.0 | 2 | Habit counter, goal, daily reset | `ui.tile`, `system.time`, `state.local` | `hypr install counter-tile` |
+| DroidFetch Tile | `droidfetch-tile` | 1.1.0 | 2 | Android, device, uptime, battery | `ui.tile`, `system.device`, `system.battery` | `hypr install droidfetch-tile` |
 
 Pomodoro, Todo, Countdown, Counter and DroidFetch are not published yet: they need a HyprDroid build that pins their digests and a signed catalogue revision.
 

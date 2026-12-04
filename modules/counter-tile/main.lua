@@ -1,4 +1,27 @@
 -- Counter: a daily habit tally (water, push-ups, coffee). Optionally restarts every day.
+-- Interface language from HyprDroid (ui.language, part of ui.tile); English is the default.
+local EN = {
+    water = "Water",
+    yesterday = "Yesterday: ",
+    edit = "Edit",
+    goal = "Goal ",
+    noGoal = "No goal",
+    daily = "Reset daily",
+    reset = "Reset to 0",
+}
+local RU = {
+    water = "Вода",
+    yesterday = "Вчера: ",
+    edit = "Изменить",
+    goal = "Цель ",
+    noGoal = "Без цели",
+    daily = "Сброс каждый день",
+    reset = "Обнулить",
+}
+local function T()
+    return system.get("ui.language") == "ru" and RU or EN
+end
+
 local MAX_NAME = 32
 
 local function int(n)
@@ -22,7 +45,7 @@ local function render()
     local count = int(state.get("count", 0))
     local goal = int(state.get("goal", 8))
     local children = {
-        {type = "text", value = state.get("name", "Water")},
+        {type = "text", value = state.get("name", T().water)},
         {type = "text", value = goal > 0 and (count .. " / " .. goal) or ("" .. count)},
     }
     if goal > 0 then
@@ -34,25 +57,25 @@ local function render()
     }}
     local yesterday = state.get("yesterday", nil)
     if state.get("daily", true) and yesterday ~= nil then
-        children[#children + 1] = {type = "text", value = "Yesterday: " .. int(yesterday)}
+        children[#children + 1] = {type = "text", value = T().yesterday .. int(yesterday)}
     end
     local editing = state.get("edit", false)
     children[#children + 1] = {type = "row", children = {
-        {type = "text", value = "Edit"},
+        {type = "text", value = T().edit},
         {type = "switch", id = "edit", value = editing},
     }}
     if editing then
-        children[#children + 1] = {type = "textInput", id = "name", value = state.get("name", "Water")}
+        children[#children + 1] = {type = "textInput", id = "name", value = state.get("name", T().water)}
         children[#children + 1] = {type = "row", children = {
-            {type = "text", value = goal > 0 and ("Goal " .. goal) or "No goal"},
+            {type = "text", value = goal > 0 and (T().goal .. goal) or T().noGoal},
             {type = "button", id = "goalDec", text = "−"},
             {type = "button", id = "goalInc", text = "+"},
         }}
         children[#children + 1] = {type = "row", children = {
-            {type = "text", value = "Reset daily"},
+            {type = "text", value = T().daily},
             {type = "switch", id = "daily", value = state.get("daily", true)},
         }}
-        children[#children + 1] = {type = "button", id = "reset", text = "Reset to 0"}
+        children[#children + 1] = {type = "button", id = "reset", text = T().reset}
     end
     hypr.ui.render({type = "column", children = children})
     if state.get("daily", true) and not ticking then

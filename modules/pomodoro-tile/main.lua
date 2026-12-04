@@ -1,5 +1,33 @@
 -- Pomodoro: 25/5 or 50/10 focus cycles. The end time is stored rather than counted,
 -- because Core pauses timers while the tile is hidden.
+
+-- Interface language from HyprDroid (ui.language, part of ui.tile); English is the default.
+local EN = {
+    title = "Pomodoro",
+    noTime = "Time unavailable",
+    focus = "Focus",
+    rest = "Break",
+    pause = "Pause",
+    start = "Start",
+    reset = "Reset",
+    sessions = "Sessions today: ",
+    long = "Long cycle 50/10",
+}
+local RU = {
+    title = "Помидор",
+    noTime = "Время недоступно",
+    focus = "Фокус",
+    rest = "Перерыв",
+    pause = "Пауза",
+    start = "Старт",
+    reset = "Сброс",
+    sessions = "Сессий сегодня: ",
+    long = "Длинный цикл 50/10",
+}
+local function T()
+    return system.get("ui.language") == "ru" and RU or EN
+end
+
 -- Calendar helpers without the Lua standard library (the v2 sandbox exposes none).
 -- "YYYY-MM-DD" and "HH:MM:SS" sort like the values they encode, so parsing is a
 -- binary search over formatted candidates.
@@ -94,8 +122,8 @@ local function render()
     local current, date = now()
     if not current then
         hypr.ui.render({type = "column", children = {
-            {type = "text", value = "Pomodoro"},
-            {type = "text", value = "Time unavailable"},
+            {type = "text", value = T().title},
+            {type = "text", value = T().noTime},
         }})
         return
     end
@@ -121,17 +149,17 @@ local function render()
     hypr.ui.render({type = "column", children = {
         {type = "row", children = {
             {type = "icon", glyph = "CLOCK"},
-            {type = "text", value = "Pomodoro · " .. (phase == "focus" and "Focus" or "Break")},
+            {type = "text", value = T().title .. " · " .. (phase == "focus" and T().focus or T().rest)},
         }},
         {type = "text", value = pad(left // 60) .. ":" .. pad(left % 60)},
         {type = "progress", value = 1 - left / length(phase)},
         {type = "row", children = {
-            {type = "button", id = "toggle", text = running and "Pause" or "Start"},
-            {type = "button", id = "reset", text = "Reset"},
+            {type = "button", id = "toggle", text = running and T().pause or T().start},
+            {type = "button", id = "reset", text = T().reset},
         }},
-        {type = "text", value = "Sessions today: " .. int(state.get("done", 0))},
+        {type = "text", value = T().sessions .. int(state.get("done", 0))},
         {type = "row", children = {
-            {type = "text", value = "Long cycle 50/10"},
+            {type = "text", value = T().long},
             {type = "switch", id = "long", value = state.get("long", false)},
         }},
     }})
