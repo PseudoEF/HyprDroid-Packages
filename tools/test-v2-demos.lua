@@ -16,6 +16,7 @@ local function fixture(module, values, floats)
         },
         system = {get = function(key) return values[key] end},
         timer = {every = function(id, interval) timers[id] = interval end},
+        media = {control = function(action) timers["@media"] = action end},
         hypr = {ui = {
             render = function(tree) snapshot = tree end,
             on = function(kind, id, fn) events[kind .. ":" .. id] = fn end,
@@ -151,4 +152,15 @@ assert(shows(fixture("worldclock-tile", swTime)(), "Update HyprDroid for world t
 local weather = fixture("weather-tile", {["weather.now"] = {place = "Moscow, Russia", temp = -3.2, code = 73, updated = "14:05"}})
 assert(shows(weather(), "−3°") and shows(weather(), "Snow"))
 assert(shows(fixture("weather-tile", {})(), "Choose a place: Settings → Weather"))
+local mediaNow = {["media.now"] = {title = "Song", artist = "Artist", playing = true}}
+local player, playerEvents, playerTimers = fixture("media-tile", mediaNow)
+assert(shows(player(), "Song") and shows(player(), "Artist"))
+playerEvents["onClick:toggle"]()
+assert(playerTimers["@media"] == "pause")
+mediaNow["media.now"].playing = false
+playerEvents["onClick:toggle"]()
+assert(playerTimers["@media"] == "play")
+playerEvents["onClick:next"]()
+assert(playerTimers["@media"] == "next")
+assert(shows(fixture("media-tile", {})(), "Turn on: Settings → Media for modules"))
 print("All official tile contracts verified (en, ru)")

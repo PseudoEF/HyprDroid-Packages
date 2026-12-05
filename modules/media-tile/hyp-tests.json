@@ -1,0 +1,79 @@
+{
+  "system": {
+    "media.now": {
+      "title": "Song",
+      "artist": "Artist",
+      "playing": true
+    }
+  },
+  "steps": [
+    {
+      "text": "Song"
+    },
+    {
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "⏸",
+      "expect": {
+        "media": ""
+      }
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "toggle"
+      },
+      "expect": {
+        "media": "pause"
+      }
+    },
+    {
+      "system": {
+        "media.now": {
+          "title": "Song",
+          "artist": "Artist",
+          "playing": false
+        }
+      },
+      "event": {
+        "kind": "onClick",
+        "id": "toggle"
+      },
+      "text": "▶",
+      "expect": {
+        "media": "play"
+      }
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "next"
+      },
+      "expect": {
+        "media": "next"
+      }
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "previous"
+      },
+      "expect": {
+        "media": "previous"
+      }
+    },
+    {
+      "system": {
+        "media.now": null,
+        "ui.language": "ru"
+      },
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "Включите: Настройки → Медиа для модулей"
+    }
+  ]
+}
