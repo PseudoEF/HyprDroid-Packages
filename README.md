@@ -25,6 +25,7 @@ python3 -m zipfile -t dist/hello-tile-1.0.0.hyp
 | Calculator Tile | `calculator-tile` | 1.0.0 | 2 | + − × ÷, sign, decimal, backspace | `ui.tile`, `state.local` | `hypr install calculator-tile` |
 | Note Tile | `note-tile` | 1.0.0 | 2 | One short note, edited in place | `ui.tile`, `state.local` | `hypr install note-tile` |
 | World Clock Tile | `worldclock-tile` | 1.0.0 | 2 | Three places, UTC offsets, day marks | `ui.tile`, `state.local`, `system.time` | `hypr install worldclock-tile` |
+| Weather Tile | `weather-tile` | 1.0.0 | 2 | Temperature and conditions (Open-Meteo via HyprDroid) | `ui.tile`, `system.weather` | `hypr install weather-tile` |
 
 Pomodoro, Todo, Countdown, Counter and DroidFetch are not published yet: they need a HyprDroid build that pins their digests and a signed catalogue revision.
 
