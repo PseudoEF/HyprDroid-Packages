@@ -1,0 +1,109 @@
+{
+  "system": {
+    "weather.now": {
+      "place": "Moscow, Russia",
+      "temp": -3.2,
+      "code": 73,
+      "updated": "14:05"
+    }
+  },
+  "steps": [
+    {
+      "text": "Moscow, Russia"
+    },
+    {
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "−3°"
+    },
+    {
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "Snow"
+    },
+    {
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "Updated 14:05"
+    },
+    {
+      "system": {
+        "weather.now": {
+          "place": "Moscow, Russia",
+          "temp": 12.5,
+          "code": 61,
+          "updated": "14:05"
+        }
+      },
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "13°"
+    },
+    {
+      "system": {
+        "weather.now": {
+          "place": "Moscow, Russia",
+          "temp": 12.5,
+          "code": 61,
+          "updated": "14:05"
+        }
+      },
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "Rain"
+    },
+    {
+      "system": {
+        "weather.now": {
+          "place": "Moscow, Russia",
+          "temp": -0.4,
+          "code": 3,
+          "updated": "14:05"
+        },
+        "ui.language": "ru"
+      },
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "0°"
+    },
+    {
+      "system": {
+        "weather.now": {
+          "place": "Moscow, Russia",
+          "temp": -0.4,
+          "code": 3,
+          "updated": "14:05"
+        },
+        "ui.language": "ru"
+      },
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "Пасмурно"
+    },
+    {
+      "system": {
+        "weather.now": null,
+        "ui.language": "ru"
+      },
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "Выберите место: Настройки → Погода"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "system": {
+    "device.time": {
+      "date": "2026-12-05",
+      "time24": "18:00:00",
+      "time12": "x",
+      "utcOffset": 180
+    }
+  },
+  "steps": [
+    {
+      "text": "15:00"
+    },
+    {
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "10:00"
+    },
+    {
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "00:00  +1"
+    },
+    {
+      "system": {
+        "device.time": {
+          "date": "2026-12-05",
+          "time24": "01:00:00",
+          "time12": "x",
+          "utcOffset": 180
+        }
+      },
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "22:00  −1"
+    },
+    {
+      "event": {
+        "kind": "onChange",
+        "id": "edit",
+        "value": true
+      },
+      "text": "Place 1 · UTC+0"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "p2"
+      },
+      "text": "Place 2 · UTC−5"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "later"
+      },
+      "text": "Place 2 · UTC−4:30"
+    },
+    {
+      "event": {
+        "kind": "onSubmit",
+        "id": "name",
+        "value": "Toronto"
+      },
+      "text": "Toronto"
+    },
+    {
+      "system": {
+        "device.time": {
+          "date": "2026-12-05",
+          "time24": "18:00:00",
+          "time12": "x"
+        }
+      },
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "Update HyprDroid for world time"
+    },
+    {
+      "system": {
+        "device.time": {
+          "date": "2026-12-05",
+          "time24": "18:00:00",
+          "time12": "x",
+          "utcOffset": 180
+        },
+        "ui.language": "ru"
+      },
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "Мировое время"
+    }
+  ]
+}
