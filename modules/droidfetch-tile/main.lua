@@ -1,5 +1,20 @@
 -- DroidFetch: a neofetch-style card from the read-only system.device summary and battery.
 -- Plugin API v2 sandbox: no standard library, so formatting uses only `..` and integer math.
+-- Interface language from HyprDroid (ui.language, part of ui.tile); English is the default.
+local EN = {
+    unavailable = "unavailable",
+    charging = " · charging",
+    refresh = "Refresh",
+}
+local RU = {
+    unavailable = "недоступно",
+    charging = " · заряжается",
+    refresh = "Обновить",
+}
+local function T()
+    return system.get("ui.language") == "ru" and RU or EN
+end
+
 local function uptime(seconds)
     local minutes = seconds // 60
     local days, hours, mins = minutes // 1440, minutes // 60 % 24, minutes % 60
@@ -22,14 +37,14 @@ local function render()
         field("Device", device.model)
         field("Uptime", uptime(device.uptime))
     else
-        field("Device", "unavailable")
+        field("Device", T().unavailable)
     end
     field("Shell", "HyprDroid")
     if level ~= nil then
-        field("Battery", level .. "%" .. (charging and " · charging" or ""))
+        field("Battery", level .. "%" .. (charging and T().charging or ""))
         children[#children + 1] = {type = "progress", value = level / 100}
     end
-    children[#children + 1] = {type = "button", id = "refresh", text = "Refresh"}
+    children[#children + 1] = {type = "button", id = "refresh", text = T().refresh}
     hypr.ui.render({type = "column", children = children})
 end
 

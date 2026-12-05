@@ -61,9 +61,43 @@ local function parseTime(text)
     return nil
 end
 
+-- Interface language from HyprDroid (ui.language, part of ui.tile); English is the default.
+local EN = {
+    title = "Countdown",
+    noDate = "Date unavailable",
+    newYear = "New Year",
+    today = "Today",
+    ago = " ago",
+    untilDate = "until ",
+    sinceDate = "since ",
+    edit = "Edit",
+    format = "Use YYYY-MM-DD",
+}
+local RU = {
+    title = "Отсчёт",
+    noDate = "Дата недоступна",
+    newYear = "Новый год",
+    today = "Сегодня",
+    ago = " назад",
+    untilDate = "до ",
+    sinceDate = "с ",
+    edit = "Изменить",
+    format = "Формат ГГГГ-ММ-ДД",
+}
+local function T()
+    return system.get("ui.language") == "ru" and RU or EN
+end
+
 local MAX_TITLE = 32
 
+-- English: 1 day, 2 days. Russian: 1 день, 2 дня, 5 дней, 11 дней, 21 день.
 local function days(n)
+    if T() == RU then
+        local last, tens = n % 10, n % 100
+        if last == 1 and tens ~= 11 then return n .. " день" end
+        if last >= 2 and last <= 4 and (tens < 12 or tens > 14) then return n .. " дня" end
+        return n .. " дней"
+    end
     return n == 1 and "1 day" or (n .. " days")
 end
 
@@ -73,29 +107,29 @@ local function render()
     local today = time and parseDate(time.date)
     local children = {}
     if not today then
-        children[1] = {type = "text", value = "Countdown"}
-        children[2] = {type = "text", value = "Date unavailable"}
+        children[1] = {type = "text", value = T().title}
+        children[2] = {type = "text", value = T().noDate}
     else
         -- Default target: the next New Year's Day.
         local date = state.get("date", (fromDays(today) + 1) .. "-01-01")
         local target = parseDate(date)
         local diff = target - today
-        children[#children + 1] = {type = "text", value = state.get("title", "New Year")}
-        children[#children + 1] = {type = "text", value = diff == 0 and "Today"
-            or (diff > 0 and days(diff) or (days(-diff) .. " ago"))}
-        children[#children + 1] = {type = "text", value = (diff >= 0 and "until " or "since ") .. date}
+        children[#children + 1] = {type = "text", value = state.get("title", T().newYear)}
+        children[#children + 1] = {type = "text", value = diff == 0 and T().today
+            or (diff > 0 and days(diff) or (days(-diff) .. T().ago))}
+        children[#children + 1] = {type = "text", value = (diff >= 0 and T().untilDate or T().sinceDate) .. date}
     end
     local editing = state.get("edit", false)
     children[#children + 1] = {type = "row", children = {
-        {type = "text", value = "Edit"},
+        {type = "text", value = T().edit},
         {type = "switch", id = "edit", value = editing},
     }}
     if editing then
-        children[#children + 1] = {type = "textInput", id = "title", value = state.get("title", "New Year")}
+        children[#children + 1] = {type = "textInput", id = "title", value = state.get("title", T().newYear)}
         local draft = state.get("draft", state.get("date", ""))
         children[#children + 1] = {type = "textInput", id = "date", value = draft}
         if draft ~= "" and not parseDate(draft) then
-            children[#children + 1] = {type = "text", value = "Use YYYY-MM-DD"}
+            children[#children + 1] = {type = "text", value = T().format}
         end
     end
     hypr.ui.render({type = "column", children = children})

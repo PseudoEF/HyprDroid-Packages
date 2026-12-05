@@ -100,4 +100,28 @@ assert(shows(fetch(), "Android 17 (API 37)") and shows(fetch(), "1d 1h 1m") and 
 fetchSystem["device.info"] = nil
 fetchEvents["onClick:refresh"]()
 assert(shows(fetch(), "unavailable") and #fetchRows > 0)
-print("Clock, Battery, Pomodoro, Todo, Countdown, Counter and DroidFetch contracts verified")
+-- Russian interface (ui.language = "ru").
+local ru = {["ui.language"] = "ru", ["device.time"] = {date = "2026-12-03", time24 = "10:00:00", time12 = "10:00:00 AM"},
+    ["battery.level"] = 50, ["battery.charging"] = true,
+    ["device.info"] = {model = "Google Pixel 9", android = "17", sdk = 37, uptime = 60}}
+assert(shows(fixture("clock-tile", ru)(), "Часы"))
+assert(shows(fixture("battery-tile", ru)(), "Заряжается"))
+assert(shows(fixture("pomodoro-tile", ru)(), "Помидор · Фокус"))
+local todoRu, todoRuEvents = fixture("todo-tile", ru)
+assert(shows(todoRu(), "Задачи · пока пусто"))
+todoRuEvents["onSubmit:new"]({value = "Молоко"})
+todoRuEvents["onSubmit:new"]({value = "Хлеб"})
+todoRuEvents["onChange:d1"]({value = true})
+assert(shows(todoRu(), "Задачи · 1 из 2 выполнено"))
+local expected = {[1] = "1 день", [2] = "2 дня", [5] = "5 дней", [11] = "11 дней", [21] = "21 день", [22] = "22 дня", [25] = "25 дней"}
+for n, text in pairs(expected) do
+    local countdown, events = fixture("countdown-tile", ru)
+    -- Pick a date n days after today by adding n to the day of month in December 2026.
+    local day = 3 + n
+    local date = day <= 31 and ("2026-12-" .. (day < 10 and "0" or "") .. day) or ("2027-01-" .. ((day - 31) < 10 and "0" or "") .. (day - 31))
+    events["onChange:date"]({value = date})
+    assert(shows(countdown(), text), "countdown " .. n)
+end
+assert(shows(fixture("counter-tile", ru)(), "Вода"))
+assert(shows(fixture("droidfetch-tile", ru)(), "50% · заряжается"))
+print("Clock, Battery, Pomodoro, Todo, Countdown, Counter and DroidFetch contracts verified (en, ru)")
