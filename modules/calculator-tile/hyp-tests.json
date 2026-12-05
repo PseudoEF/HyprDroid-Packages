@@ -1,0 +1,206 @@
+{
+  "steps": [
+    {
+      "text": "0"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "d1"
+      }
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "d2"
+      }
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "d2"
+      },
+      "text": "122"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "add"
+      },
+      "text": "122 +"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "d8"
+      },
+      "text": "8"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "eq"
+      },
+      "text": "130"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "div"
+      }
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "d0"
+      }
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "eq"
+      },
+      "text": "Error"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "clr"
+      },
+      "text": "0"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "d1"
+      }
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "dot"
+      }
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "d5"
+      },
+      "text": "1.5"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "mul"
+      }
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "d4"
+      }
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "eq"
+      },
+      "text": "6"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "d7"
+      }
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "dot"
+      }
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "d2"
+      }
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "d5"
+      }
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "del"
+      },
+      "text": "7.2"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "del"
+      }
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "del"
+      },
+      "text": "7"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "neg"
+      },
+      "text": "−7"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "sub"
+      }
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "d3"
+      }
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "eq"
+      },
+      "text": "−10"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "d1"
+      }
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "div"
+      }
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "d3"
+      }
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "eq"
+      },
+      "text": "0.33333333333333"
+    }
+  ]
+}

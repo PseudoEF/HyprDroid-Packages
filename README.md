@@ -21,6 +21,9 @@ python3 -m zipfile -t dist/hello-tile-1.0.0.hyp
 | Countdown Tile | `countdown-tile` | 1.1.0 | 2 | Days until or since a date, editable title | `ui.tile`, `system.time`, `state.local` | `hypr install countdown-tile` |
 | Counter Tile | `counter-tile` | 1.1.0 | 2 | Habit counter, goal, daily reset | `ui.tile`, `system.time`, `state.local` | `hypr install counter-tile` |
 | DroidFetch Tile | `droidfetch-tile` | 1.1.0 | 2 | Android, device, uptime, battery | `ui.tile`, `system.device`, `system.battery` | `hypr install droidfetch-tile` |
+| Stopwatch Tile | `stopwatch-tile` | 1.0.0 | 2 | Start, pause, laps, reset | `ui.tile`, `state.local`, `system.time` | `hypr install stopwatch-tile` |
+| Calculator Tile | `calculator-tile` | 1.0.0 | 2 | + − × ÷, sign, decimal, backspace | `ui.tile`, `state.local` | `hypr install calculator-tile` |
+| Note Tile | `note-tile` | 1.0.0 | 2 | One short note, edited in place | `ui.tile`, `state.local` | `hypr install note-tile` |
 
 Pomodoro, Todo, Countdown, Counter and DroidFetch are not published yet: they need a HyprDroid build that pins their digests and a signed catalogue revision.
 

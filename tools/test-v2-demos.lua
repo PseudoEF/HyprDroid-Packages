@@ -124,4 +124,25 @@ for n, text in pairs(expected) do
 end
 assert(shows(fixture("counter-tile", ru)(), "Вода"))
 assert(shows(fixture("droidfetch-tile", ru)(), "50% · заряжается"))
-print("Clock, Battery, Pomodoro, Todo, Countdown, Counter and DroidFetch contracts verified (en, ru)")
+local swTime = {["device.time"] = {date = "2026-12-05", time24 = "10:00:00", time12 = "10:00:00 AM"}}
+local stopwatch, swEvents, swTimers = fixture("stopwatch-tile", swTime, true)
+assert(shows(stopwatch(), "00:00") and swTimers.tick == nil)
+swEvents["onClick:toggle"]()
+assert(swTimers.tick == 1000)
+swTime["device.time"].time24 = "10:01:05"
+swEvents["onClick:lap"]()
+assert(shows(stopwatch(), "01:05") and shows(stopwatch(), "Lap 1  01:05"))
+
+local calc, calcEvents = fixture("calculator-tile", {}, true)
+for _, id in ipairs({"d1", "d2", "add", "d8", "eq"}) do calcEvents["onClick:" .. id]() end
+assert(shows(calc(), "20"))
+for _, id in ipairs({"div", "d0", "eq"}) do calcEvents["onClick:" .. id]() end
+assert(shows(calc(), "Error"))
+for _, id in ipairs({"clr", "d1", "dot", "d5", "mul", "d4", "eq"}) do calcEvents["onClick:" .. id]() end
+assert(shows(calc(), "6"))
+
+local note, noteEvents = fixture("note-tile", {["ui.language"] = "ru"}, true)
+assert(shows(note(), "Заметка"))
+noteEvents["onSubmit:text"]({value = "Молоко"})
+assert(shows(note(), "Молоко"))
+print("Clock, Battery, Pomodoro, Todo, Countdown, Counter, DroidFetch, Stopwatch, Calculator and Note contracts verified (en, ru)")

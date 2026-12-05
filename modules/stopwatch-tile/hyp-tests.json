@@ -1,0 +1,120 @@
+{
+  "system": {
+    "device.time": {
+      "date": "2026-12-05",
+      "time24": "10:00:00",
+      "time12": "10:00:00 AM"
+    }
+  },
+  "steps": [
+    {
+      "text": "00:00"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "toggle"
+      },
+      "text": "Pause"
+    },
+    {
+      "system": {
+        "device.time": {
+          "date": "2026-12-05",
+          "time24": "10:01:05",
+          "time12": "10:01:05 AM"
+        }
+      },
+      "event": {
+        "kind": "onTimer",
+        "id": "tick"
+      },
+      "text": "01:05"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "lap"
+      },
+      "text": "Lap 1  01:05"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "toggle"
+      },
+      "text": "Start"
+    },
+    {
+      "system": {
+        "device.time": {
+          "date": "2026-12-05",
+          "time24": "11:00:00",
+          "time12": "11:00:00 AM"
+        }
+      },
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "01:05"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "toggle"
+      },
+      "text": "01:05"
+    },
+    {
+      "system": {
+        "device.time": {
+          "date": "2026-12-05",
+          "time24": "12:00:05",
+          "time12": "12:00:05 PM"
+        }
+      },
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "1:01:10"
+    },
+    {
+      "system": {
+        "device.time": {
+          "date": "2026-12-05",
+          "time24": "12:00:05",
+          "time12": "12:00:05 PM"
+        }
+      },
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "Pause"
+    },
+    {
+      "event": {
+        "kind": "onClick",
+        "id": "reset"
+      },
+      "text": "00:00"
+    },
+    {
+      "system": {
+        "device.time": {
+          "date": "2026-12-05",
+          "time24": "12:00:05",
+          "time12": "12:00:05 PM"
+        },
+        "ui.language": "ru"
+      },
+      "event": {
+        "kind": "onResume",
+        "id": ""
+      },
+      "text": "Секундомер"
+    }
+  ]
+}
