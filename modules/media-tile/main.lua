@@ -8,15 +8,19 @@ local function T()
 end
 
 local ticking = false
-local function render()
+-- playing: the state just requested with media.control, shown at once instead of waiting for the player.
+local function render(playing)
     local now = system.get("media.now")
     local children = {{type = "text", value = T().title}}
     if now then
+        if playing == nil then playing = now.playing end
+        children[#children + 1] = {type = "mediaArt"}
         children[#children + 1] = {type = "text", value = now.title}
         if now.artist ~= "" then children[#children + 1] = {type = "text", value = now.artist} end
+        children[#children + 1] = {type = "mediaBars"}
         children[#children + 1] = {type = "row", children = {
             {type = "button", id = "previous", text = "⏮"},
-            {type = "button", id = "toggle", text = now.playing and "⏸" or "▶"},
+            {type = "button", id = "toggle", text = playing and "⏸" or "▶"},
             {type = "button", id = "next", text = "⏭"},
         }}
     else
@@ -34,9 +38,10 @@ hypr.ui.on("onClick", "previous", function() media.control("previous"); render()
 hypr.ui.on("onClick", "next", function() media.control("next"); render() end)
 hypr.ui.on("onClick", "toggle", function()
     local now = system.get("media.now")
-    media.control(now and now.playing and "pause" or "play")
-    render()
+    local playing = now and now.playing
+    media.control(playing and "pause" or "play")
+    render(not playing)
 end)
-hypr.ui.on("onTimer", "refresh", render)
-hypr.ui.on("onResume", "", render)
+hypr.ui.on("onTimer", "refresh", function() render() end)
+hypr.ui.on("onResume", "", function() render() end)
 render()
