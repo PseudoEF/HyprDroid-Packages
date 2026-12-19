@@ -27,7 +27,8 @@
       },
       "expect": {
         "media": "pause"
-      }
+      },
+      "text": "▶"
     },
     {
       "system": {
@@ -41,7 +42,7 @@
         "kind": "onClick",
         "id": "toggle"
       },
-      "text": "▶",
+      "text": "⏸",
       "expect": {
         "media": "play"
       }
